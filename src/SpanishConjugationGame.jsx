@@ -271,11 +271,15 @@ const SpanishConjugationGame = () => {
     <div className="min-h-screen bg-gradient-to-br from-purple-600 to-blue-600 p-4">
       {/* Confetti Animation */}
       <Confetti isActive={showConfetti} onComplete={handleConfettiComplete} />
-      
+
       <div className="max-w-4xl mx-auto">
-        {/* Header */}
+        {/* SEO-Optimized Header */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-          <h1 className="text-3xl font-bold text-center mb-4">Spanish Conjugation Master</h1>
+          <h1 className="text-3xl font-bold text-center mb-2 text-purple-700">Learn Spanish Conjugations</h1>
+          <p className="text-center text-gray-600 mb-4 text-sm">
+            Master Spanish verb conjugations with interactive practice across multiple tenses.
+            Perfect your presente, pretérito, imperfecto, and futuro forms!
+          </p>
           
           {/* Game Mode Selection */}
           <div className="flex justify-center gap-4 mb-2">
