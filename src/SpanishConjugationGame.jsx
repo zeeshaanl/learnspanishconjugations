@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, XCircle, Zap, Trophy, Timer, Brain, Star } from 'lucide-react';
+import { CheckCircle, XCircle, Zap, Trophy, Timer, Brain, Star, Moon, Sun } from 'lucide-react';
 import { verbs, tenseNames, persons } from './verbDatabase';
 import { exampleSentences } from './exampleSentences';
 import Confetti from './Confetti';
@@ -30,6 +30,9 @@ const useLocalStorage = (key, initialValue) => {
 };
 
 const SpanishConjugationGame = () => {
+  // Theme state with localStorage persistence
+  const [isDarkMode, setIsDarkMode] = useLocalStorage('spanishConjugationTheme', false);
+
   // Add state for showing previous question conjugation
   const [previousQuestion, setPreviousQuestion] = useState(null);
   const [currentVerb, setCurrentVerb] = useState(null);
@@ -46,7 +49,7 @@ const SpanishConjugationGame = () => {
   const [gameMode, setGameMode] = useState('practice'); // practice, timed, survival
   const [totalQuestions, setTotalQuestions] = useState(0);
   const [correctAnswers, setCorrectAnswers] = useState(0);
-  
+
   // Persistent best streak using localStorage
   const [bestStreak, setBestStreak] = useLocalStorage('spanishConjugationBestStreak', 0);
   const [showNewBestStreak, setShowNewBestStreak] = useState(false);
@@ -57,6 +60,20 @@ const SpanishConjugationGame = () => {
   
   // Simple level calculation: Level 2 at 2 correct, Level 3 at 4 correct
   const level = sessionLevel;
+
+  // Apply dark mode class to document
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
+
+  // Toggle theme function
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
 
   // Update best streak and session level when current streak increases
   useEffect(() => {
@@ -268,40 +285,53 @@ const SpanishConjugationGame = () => {
   const statsGridColsClass = `grid-cols-${statBlockCount}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-blue-600 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-blue-600 dark:from-gray-900 dark:to-gray-800 p-4 transition-colors duration-300">
       {/* Confetti Animation */}
       <Confetti isActive={showConfetti} onComplete={handleConfettiComplete} />
-      
+
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-          <h1 className="text-3xl font-bold text-center mb-4">Spanish Conjugation Master</h1>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6 transition-colors duration-300">
+          <div className="flex justify-between items-start mb-4">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex-1 text-center">Spanish Conjugation Master</h1>
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              aria-label="Toggle dark mode"
+            >
+              {isDarkMode ? (
+                <Sun className="w-5 h-5 text-yellow-500" />
+              ) : (
+                <Moon className="w-5 h-5 text-gray-700" />
+              )}
+            </button>
+          </div>
           
           {/* Game Mode Selection */}
           <div className="flex justify-center gap-4 mb-2">
             <button
               onClick={() => { setGameMode('practice'); resetGame(); }}
-              className={`px-4 py-2 rounded ${gameMode === 'practice' ? 'bg-blue-500 text-white' : 'bg-gray-200'}`}
+              className={`px-4 py-2 rounded transition-colors ${gameMode === 'practice' ? 'bg-blue-500 text-white' : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
             >
               Practice Mode
             </button>
             <button
               onClick={() => { setGameMode('timed'); resetGame(); }}
-              className={`px-4 py-2 rounded ${gameMode === 'timed' ? 'bg-orange-500 text-white' : 'bg-gray-200'}`}
+              className={`px-4 py-2 rounded transition-colors ${gameMode === 'timed' ? 'bg-orange-500 text-white' : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
             >
               <Timer className="inline w-4 h-4 mr-1" />
               Timed Mode
             </button>
             <button
               onClick={() => { setGameMode('survival'); resetGame(); }}
-              className={`px-4 py-2 rounded ${gameMode === 'survival' ? 'bg-red-500 text-white' : 'bg-gray-200'}`}
+              className={`px-4 py-2 rounded transition-colors ${gameMode === 'survival' ? 'bg-red-500 text-white' : 'bg-gray-200 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
             >
               Survival Mode
             </button>
           </div>
-          
+
           {/* Mode Description */}
-          <p className="text-center text-sm text-gray-600 mb-4">
+          <p className="text-center text-sm text-gray-600 dark:text-gray-300 mb-4">
             {gameMode === 'practice' && "Learn at your own pace with no time pressure"}
             {gameMode === 'timed' && "30 seconds per question - earn bonus points for speed!"}
             {gameMode === 'survival' && "One mistake ends the game - how far can you go?"}
@@ -315,80 +345,80 @@ const SpanishConjugationGame = () => {
               <div className="block sm:hidden">
                 {/* Row 1: Streak, Best Streak */}
                 <div className="flex gap-2 mb-2">
-                  <div className="flex-1 bg-orange-100 p-2 rounded flex flex-col items-center justify-center">
-                    <Zap className="w-5 h-5 mx-auto text-orange-600" />
-                    <p className="text-lg font-bold">{streak}</p>
-                    <p className="text-xs text-gray-600">Streak</p>
+                  <div className="flex-1 bg-orange-100 dark:bg-orange-900/40 p-2 rounded flex flex-col items-center justify-center">
+                    <Zap className="w-5 h-5 mx-auto text-orange-600 dark:text-orange-400" />
+                    <p className="text-lg font-bold dark:text-white">{streak}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">Streak</p>
                   </div>
-                  <div className="flex-1 p-2 rounded flex flex-col items-center justify-center transition-all duration-300 bg-yellow-200 border border-yellow-300 shadow-md">
-                    <Star className="w-5 h-5 mx-auto text-yellow-700" />
-                    <p className="text-lg font-bold">{bestStreak}</p>
-                    <p className="text-xs text-gray-600">Best Streak</p>
+                  <div className="flex-1 p-2 rounded flex flex-col items-center justify-center transition-all duration-300 bg-yellow-200 dark:bg-yellow-900/40 border border-yellow-300 dark:border-yellow-700 shadow-md">
+                    <Star className="w-5 h-5 mx-auto text-yellow-700 dark:text-yellow-400" />
+                    <p className="text-lg font-bold dark:text-white">{bestStreak}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">Best Streak</p>
                   </div>
                 </div>
                 {/* Row 2: Score, Level, Accuracy */}
                 <div className="flex gap-2 mb-2">
-                  <div className="flex-1 bg-purple-100 p-2 rounded flex flex-col items-center justify-center">
-                    <Trophy className="w-5 h-5 mx-auto text-purple-600" />
-                    <p className="text-lg font-bold">{score}</p>
-                    <p className="text-xs text-gray-600">Score</p>
+                  <div className="flex-1 bg-purple-100 dark:bg-purple-900/40 p-2 rounded flex flex-col items-center justify-center">
+                    <Trophy className="w-5 h-5 mx-auto text-purple-600 dark:text-purple-400" />
+                    <p className="text-lg font-bold dark:text-white">{score}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">Score</p>
                   </div>
-                  <div className="flex-1 bg-green-100 p-2 rounded flex flex-col items-center justify-center">
-                    <Brain className="w-5 h-5 mx-auto text-green-600" />
-                    <p className="text-lg font-bold">{level}</p>
-                    <p className="text-xs text-gray-600">Level</p>
+                  <div className="flex-1 bg-green-100 dark:bg-green-900/40 p-2 rounded flex flex-col items-center justify-center">
+                    <Brain className="w-5 h-5 mx-auto text-green-600 dark:text-green-400" />
+                    <p className="text-lg font-bold dark:text-white">{level}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">Level</p>
                   </div>
-                  <div className="flex-1 bg-blue-100 p-2 rounded flex flex-col items-center justify-center">
-                    <CheckCircle className="w-5 h-5 mx-auto text-blue-600" />
-                    <p className="text-lg font-bold">{accuracy}%</p>
-                    <p className="text-xs text-gray-600">Accuracy</p>
+                  <div className="flex-1 bg-blue-100 dark:bg-blue-900/40 p-2 rounded flex flex-col items-center justify-center">
+                    <CheckCircle className="w-5 h-5 mx-auto text-blue-600 dark:text-blue-400" />
+                    <p className="text-lg font-bold dark:text-white">{accuracy}%</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">Accuracy</p>
                   </div>
                 </div>
                 {/* Row 3: Timer (timed mode only) */}
                 {gameMode === 'timed' && (
                   <div className="flex justify-center mb-2">
-                    <div className="bg-red-100 p-2 rounded flex flex-col items-center justify-center min-w-[100px]">
-                      <Timer className="w-5 h-5 mx-auto text-red-600" />
-                      <p className="text-lg font-bold">{timeLeft}</p>
-                      <p className="text-xs text-gray-600">Time</p>
+                    <div className="bg-red-100 dark:bg-red-900/40 p-2 rounded flex flex-col items-center justify-center min-w-[100px]">
+                      <Timer className="w-5 h-5 mx-auto text-red-600 dark:text-red-400" />
+                      <p className="text-lg font-bold dark:text-white">{timeLeft}</p>
+                      <p className="text-xs text-gray-600 dark:text-gray-300">Time</p>
                     </div>
                   </div>
                 )}
               </div>
               {/* Desktop layout (sm and above) */}
               <div className={`hidden sm:grid ${statsGridColsClass} gap-4 text-center`}>
-                <div className="bg-purple-100 p-3 rounded">
-                  <Trophy className="w-6 h-6 mx-auto text-purple-600" />
-                  <p className="text-2xl font-bold">{score}</p>
-                  <p className="text-sm text-gray-600">Score</p>
+                <div className="bg-purple-100 dark:bg-purple-900/40 p-3 rounded">
+                  <Trophy className="w-6 h-6 mx-auto text-purple-600 dark:text-purple-400" />
+                  <p className="text-2xl font-bold dark:text-white">{score}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Score</p>
                 </div>
-                <div className="bg-orange-100 p-3 rounded">
-                  <Zap className="w-6 h-6 mx-auto text-orange-600" />
-                  <p className="text-2xl font-bold">{streak}</p>
-                  <p className="text-sm text-gray-600">Streak</p>
+                <div className="bg-orange-100 dark:bg-orange-900/40 p-3 rounded">
+                  <Zap className="w-6 h-6 mx-auto text-orange-600 dark:text-orange-400" />
+                  <p className="text-2xl font-bold dark:text-white">{streak}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Streak</p>
                 </div>
                 <div className={
-                  `p-3 rounded transition-all duration-300 bg-yellow-200 border border-yellow-300 shadow-md`
+                  `p-3 rounded transition-all duration-300 bg-yellow-200 dark:bg-yellow-900/40 border border-yellow-300 dark:border-yellow-700 shadow-md`
                 }>
-                  <Star className="w-6 h-6 mx-auto text-yellow-700" />
-                  <p className="text-2xl font-bold">{bestStreak}</p>
-                  <p className="text-sm text-gray-600">Best Streak</p>
+                  <Star className="w-6 h-6 mx-auto text-yellow-700 dark:text-yellow-400" />
+                  <p className="text-2xl font-bold dark:text-white">{bestStreak}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Best Streak</p>
                 </div>
-                <div className="bg-green-100 p-3 rounded">
-                  <Brain className="w-6 h-6 mx-auto text-green-600" />
-                  <p className="text-2xl font-bold">{level}</p>
-                  <p className="text-sm text-gray-600">Level</p>
+                <div className="bg-green-100 dark:bg-green-900/40 p-3 rounded">
+                  <Brain className="w-6 h-6 mx-auto text-green-600 dark:text-green-400" />
+                  <p className="text-2xl font-bold dark:text-white">{level}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Level</p>
                 </div>
-                <div className="bg-blue-100 p-3 rounded">
-                  <CheckCircle className="w-6 h-6 mx-auto text-blue-600" />
-                  <p className="text-2xl font-bold">{accuracy}%</p>
-                  <p className="text-sm text-gray-600">Accuracy</p>
+                <div className="bg-blue-100 dark:bg-blue-900/40 p-3 rounded">
+                  <CheckCircle className="w-6 h-6 mx-auto text-blue-600 dark:text-blue-400" />
+                  <p className="text-2xl font-bold dark:text-white">{accuracy}%</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">Accuracy</p>
                 </div>
                 {gameMode === 'timed' && (
-                  <div className="bg-red-100 p-3 rounded">
-                    <Timer className="w-6 h-6 mx-auto text-red-600" />
-                    <p className="text-2xl font-bold">{timeLeft}</p>
-                    <p className="text-sm text-gray-600">Time</p>
+                  <div className="bg-red-100 dark:bg-red-900/40 p-3 rounded">
+                    <Timer className="w-6 h-6 mx-auto text-red-600 dark:text-red-400" />
+                    <p className="text-2xl font-bold dark:text-white">{timeLeft}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">Time</p>
                   </div>
                 )}
               </div>
@@ -398,15 +428,15 @@ const SpanishConjugationGame = () => {
         </div>
 
         {/* Question Card */}
-        <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-6 transition-colors duration-300">
           {currentVerb && (
             <>
               <div className="text-center mb-6">
-                <h2 className="text-2xl mb-2">
-                  Conjugate <span className="font-bold text-purple-600">{currentVerb}</span>
+                <h2 className="text-2xl mb-2 dark:text-white">
+                  Conjugate <span className="font-bold text-purple-600 dark:text-purple-400">{currentVerb}</span>
                 </h2>
-                <p className="text-lg text-gray-600">
-                  in <span className="font-semibold">{tenseNames[currentTense]}</span> tense 
+                <p className="text-lg text-gray-600 dark:text-gray-300">
+                  in <span className="font-semibold">{tenseNames[currentTense]}</span> tense
                   for <span className="font-semibold">{currentPerson}</span>
                 </p>
               </div>
@@ -425,7 +455,7 @@ const SpanishConjugationGame = () => {
                       }
                     }
                   }}
-                  className="w-full p-4 text-xl border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                  className="w-full p-4 text-xl border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:border-purple-500 dark:focus:border-purple-400 focus:outline-none transition-colors"
                   placeholder={feedback === null ? "Type your answer..." : "Press Enter for next question"}
                   autoFocus
                 />
@@ -433,23 +463,23 @@ const SpanishConjugationGame = () => {
                 {feedback && (
                   <>
                     <div className={`mt-4 p-3 rounded flex items-center gap-2 ${
-                      feedback.type === 'correct' ? 'bg-green-100 text-green-800' : 
-                      feedback.type === 'incorrect' ? 'bg-red-100 text-red-800' :
-                      'bg-yellow-100 text-yellow-800'
+                      feedback.type === 'correct' ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' :
+                      feedback.type === 'incorrect' ? 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300' :
+                      'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300'
                     }`}>
-                      {feedback.type === 'correct' ? 
-                        <CheckCircle className="w-5 h-5" /> : 
+                      {feedback.type === 'correct' ?
+                        <CheckCircle className="w-5 h-5" /> :
                         <XCircle className="w-5 h-5" />
                       }
                       <span>{feedback.message}</span>
                     </div>
-                    
+
                     {/* Example Sentence */}
-                    {exampleSentences[currentVerb] && exampleSentences[currentVerb][currentTense] && 
+                    {exampleSentences[currentVerb] && exampleSentences[currentVerb][currentTense] &&
                      exampleSentences[currentVerb][currentTense][currentPerson] && (
-                      <div className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                        <p className="text-sm font-medium text-gray-700 mb-1">Example:</p>
-                        <p className="text-sm text-gray-600 italic">
+                      <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 transition-colors">
+                        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Example:</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 italic">
                           "{exampleSentences[currentVerb][currentTense][currentPerson]}"
                         </p>
                       </div>
@@ -458,7 +488,7 @@ const SpanishConjugationGame = () => {
                 )}
 
                 {showHint && (
-                  <div className="mt-4 p-3 bg-blue-50 text-blue-700 rounded">
+                  <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded transition-colors">
                     <p className="text-sm">{getHint()}</p>
                   </div>
                 )}
@@ -467,21 +497,21 @@ const SpanishConjugationGame = () => {
                   <button
                     onClick={checkAnswer}
                     disabled={feedback !== null || !userAnswer}
-                    className="flex-1 bg-purple-600 text-white py-3 px-6 rounded-lg hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
+                    className="flex-1 bg-purple-600 dark:bg-purple-700 text-white py-3 px-6 rounded-lg hover:bg-purple-700 dark:hover:bg-purple-600 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed transition"
                   >
                     Check Answer
                   </button>
                   <button
                     onClick={handleShowHint}
                     disabled={showHint || feedback !== null}
-                    className="bg-gray-200 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed transition"
+                    className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed transition"
                   >
                     Hint (-5 pts)
                   </button>
                   {feedback && (
                     <button
                       onClick={generateQuestion}
-                      className="bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition"
+                      className="bg-blue-600 dark:bg-blue-700 text-white py-3 px-6 rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition"
                     >
                       Next
                     </button>
@@ -494,28 +524,28 @@ const SpanishConjugationGame = () => {
 
         {/* New Best Streak Celebration */}
         {showNewBestStreak && (
-          <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6 transition-colors duration-300">
             <div className="relative overflow-hidden">
               {/* Animated background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 animate-pulse opacity-90"></div>
-              
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 dark:from-yellow-600 dark:via-orange-600 dark:to-red-600 animate-pulse opacity-90"></div>
+
               {/* Main celebration content */}
               <div className="relative p-6 rounded-lg text-center">
                 <div className="flex items-center justify-center gap-3 mb-2">
-                  <Star className="w-8 h-8 text-yellow-200" />
-                  <Trophy className="w-8 h-8 text-yellow-200" />
-                  <Star className="w-8 h-8 text-yellow-200" />
+                  <Star className="w-8 h-8 text-yellow-200 dark:text-yellow-100" />
+                  <Trophy className="w-8 h-8 text-yellow-200 dark:text-yellow-100" />
+                  <Star className="w-8 h-8 text-yellow-200 dark:text-yellow-100" />
                 </div>
-                
+
                 <div className="text-white font-bold text-xl mb-2">
                   ¡NUEVO RÉCORD!
                 </div>
-                
-                <div className="text-yellow-200 text-lg font-semibold">
+
+                <div className="text-yellow-200 dark:text-yellow-100 text-lg font-semibold">
                   Best Streak: {bestStreak}
                 </div>
-                
-                <div className="text-yellow-100 text-sm mt-2">
+
+                <div className="text-yellow-100 dark:text-yellow-50 text-sm mt-2">
                   ¡Increíble! ¡Sigue así!
                 </div>
               </div>
@@ -525,18 +555,18 @@ const SpanishConjugationGame = () => {
 
         {/* Previous Question Reference */}
         {previousQuestion && (
-          <div className="bg-white rounded-lg shadow-lg p-6">
-            <h3 className="text-lg font-bold mb-3">Learn from the Question</h3>
-            
-            <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <p className="font-semibold text-blue-700 mb-2">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 transition-colors duration-300">
+            <h3 className="text-lg font-bold mb-3 dark:text-white">Learn from the Question</h3>
+
+            <div className="p-4 bg-blue-50 dark:bg-blue-900/40 rounded-lg border border-blue-200 dark:border-blue-700 transition-colors">
+              <p className="font-semibold text-blue-700 dark:text-blue-300 mb-2">
                 {previousQuestion.verb} - {tenseNames[previousQuestion.tense]}
               </p>
               <div className="space-y-1 text-sm">
                 {Object.entries(previousQuestion.conjugations).map(([person, conjugation]) => (
                   <div key={person}>
-                    <span className="font-medium text-gray-600">{person}:</span>
-                    <span className="text-blue-600 ml-2">{conjugation}</span>
+                    <span className="font-medium text-gray-600 dark:text-gray-400">{person}:</span>
+                    <span className="text-blue-600 dark:text-blue-400 ml-2">{conjugation}</span>
                   </div>
                 ))}
               </div>
