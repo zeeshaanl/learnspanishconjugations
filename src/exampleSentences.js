@@ -45,7 +45,7 @@ export const exampleSentences = {
     },
     pretérito: {
       yo: "Yo comí pizza ayer.",
-      tú: "¿Tú comiste en casa esta noche?",
+      tú: "¿Tú comiste en casa anoche?",
       'él/ella': "Ella comió muy poco en el almuerzo.",
       nosotros: "Nosotros comimos en el parque el domingo.",
       vosotros: "Vosotros comisteis muy tarde anoche.",
@@ -268,7 +268,7 @@ export const exampleSentences = {
       tú: "¿Tú tendrás dinero si ahorras?",
       'él/ella': "Ella tendrá éxito sin duda.",
       nosotros: "Nosotros tendremos una reunión cuando sea necesario.",
-      vosotros: "Vosotros tendréis razón si tenéis razón.",
+      vosotros: "Vosotros tendréis razón al final.",
       'ellos/ellas': "Ellos tendrán muchos problemas si no cambian."
     }
   },
@@ -610,6 +610,346 @@ export const exampleSentences = {
       nosotros: "Nosotros vendremos juntos si es posible.",
       vosotros: "Vosotros vendréis tarde si no salís ahora.",
       'ellos/ellas': "Ellos vendrán en coche si no hay problemas."
+    }
+  },
+  trabajar: {
+    presente: {
+      yo: "Yo trabajo en una oficina en el centro.",
+      tú: "¿Tú trabajas los fines de semana?",
+      'él/ella': "Ella trabaja como ingeniera en Google.",
+      nosotros: "Nosotros trabajamos desde casa los viernes.",
+      vosotros: "Vosotros trabajáis demasiadas horas.",
+      'ellos/ellas': "Ellos trabajan en el mismo edificio."
+    },
+    pretérito: {
+      yo: "Yo trabajé hasta las 10 de la noche ayer.",
+      tú: "¿Tú trabajaste en el proyecto el fin de semana?",
+      'él/ella': "Él trabajó en esa empresa por cinco años.",
+      nosotros: "Nosotros trabajamos juntos en la presentación.",
+      vosotros: "Vosotros trabajasteis muy duro en el informe.",
+      'ellos/ellas': "Ellos trabajaron todo el día sin descanso."
+    },
+    imperfecto: {
+      yo: "Yo trabajaba en un restaurante cuando era estudiante.",
+      tú: "Tú trabajabas medio tiempo cuando estudiabas.",
+      'él/ella': "Ella trabajaba en marketing antes del cambio.",
+      nosotros: "Nosotros trabajábamos juntos antes de la pandemia.",
+      vosotros: "Vosotros trabajabais en turnos nocturnos.",
+      'ellos/ellas': "Ellos trabajaban en construcción durante el verano."
+    },
+    futuro: {
+      yo: "Yo trabajaré en ese proyecto la próxima semana.",
+      tú: "¿Tú trabajarás en la oficina o desde casa?",
+      'él/ella': "Él trabajará en el extranjero el próximo año.",
+      nosotros: "Nosotros trabajaremos juntos en el nuevo proyecto.",
+      vosotros: "Vosotros trabajaréis con el equipo de desarrollo.",
+      'ellos/ellas': "Ellos trabajarán horario flexible cuando sea posible."
+    }
+  },
+  estudiar: {
+    presente: {
+      yo: "Yo estudio medicina en la universidad.",
+      tú: "¿Tú estudias para el examen final?",
+      'él/ella': "Él estudia inglés dos veces por semana.",
+      nosotros: "Nosotros estudiamos juntos en la biblioteca.",
+      vosotros: "Vosotros estudiáis demasiado tarde por la noche.",
+      'ellos/ellas': "Ellos estudian informática en línea."
+    },
+    pretérito: {
+      yo: "Yo estudié toda la noche para el examen.",
+      tú: "¿Tú estudiaste la lección de matemáticas?",
+      'él/ella': "Ella estudió arquitectura en Barcelona.",
+      nosotros: "Nosotros estudiamos juntos para el parcial.",
+      vosotros: "Vosotros estudiasteis en la misma universidad.",
+      'ellos/ellas': "Ellos estudiaron francés durante tres años."
+    },
+    imperfecto: {
+      yo: "Yo estudiaba en la biblioteca cuando la conocí.",
+      tú: "Tú estudiabas música cuando eras más joven.",
+      'él/ella': "Él estudiaba derecho antes de cambiar de carrera.",
+      nosotros: "Nosotros estudiábamos juntos todas las tardes.",
+      vosotros: "Vosotros estudiabais en el extranjero.",
+      'ellos/ellas': "Ellos estudiaban por las mañanas antes del trabajo."
+    },
+    futuro: {
+      yo: "Yo estudiaré en el extranjero el próximo semestre.",
+      tú: "¿Tú estudiarás medicina o ingeniería?",
+      'él/ella': "Ella estudiará para el examen este fin de semana.",
+      nosotros: "Nosotros estudiaremos más para el próximo examen.",
+      vosotros: "Vosotros estudiaréis en la nueva biblioteca.",
+      'ellos/ellas': "Ellos estudiarán chino mandarín el próximo año."
+    }
+  },
+  comprar: {
+    presente: {
+      yo: "Yo compro comida orgánica en el mercado.",
+      tú: "¿Tú compras en línea o en tiendas físicas?",
+      'él/ella': "Ella compra ropa de marcas sostenibles.",
+      nosotros: "Nosotros compramos los ingredientes para la cena.",
+      vosotros: "Vosotros compráis demasiadas cosas innecesarias.",
+      'ellos/ellas': "Ellos compran un coche nuevo cada dos años."
+    },
+    pretérito: {
+      yo: "Yo compré este teléfono en la tienda del centro.",
+      tú: "¿Tú compraste los boletos para el concierto?",
+      'él/ella': "Él compró una casa en las afueras el año pasado.",
+      nosotros: "Nosotros compramos regalos para toda la familia.",
+      vosotros: "Vosotros comprasteis el coche en buenas condiciones.",
+      'ellos/ellas': "Ellos compraron acciones de esa empresa."
+    },
+    imperfecto: {
+      yo: "Yo compraba el pan en esa panadería todos los días.",
+      tú: "Tú comprabas revistas de moda cuando eras adolescente.",
+      'él/ella': "Ella compraba flores frescas cada semana.",
+      nosotros: "Nosotros comprábamos los víveres juntos los sábados.",
+      vosotros: "Vosotros comprabais en el mercado local siempre.",
+      'ellos/ellas': "Ellos compraban antigüedades en subastas."
+    },
+    futuro: {
+      yo: "Yo compraré un apartamento cuando ahorre suficiente.",
+      tú: "¿Tú comprarás el regalo para su cumpleaños?",
+      'él/ella': "Él comprará los pasajes para las vacaciones.",
+      nosotros: "Nosotros compraremos muebles nuevos para la sala.",
+      vosotros: "Vosotros compraréis en la nueva tienda del barrio.",
+      'ellos/ellas': "Ellos comprarán una casa más grande pronto."
+    }
+  },
+  escribir: {
+    presente: {
+      yo: "Yo escribo artículos para el periódico local.",
+      tú: "¿Tú escribes en un diario personal?",
+      'él/ella': "Él escribe código todo el día en el trabajo.",
+      nosotros: "Nosotros escribimos correos electrónicos a los clientes.",
+      vosotros: "Vosotros escribís novelas de ciencia ficción.",
+      'ellos/ellas': "Ellos escriben comentarios en las redes sociales."
+    },
+    pretérito: {
+      yo: "Yo escribí una carta a mi abuela la semana pasada.",
+      tú: "¿Tú escribiste el informe para la reunión?",
+      'él/ella': "Ella escribió un libro sobre su experiencia.",
+      nosotros: "Nosotros escribimos la propuesta en dos días.",
+      vosotros: "Vosotros escribisteis un ensayo brillante.",
+      'ellos/ellas': "Ellos escribieron críticas sobre la película."
+    },
+    imperfecto: {
+      yo: "Yo escribía poesía cuando era adolescente.",
+      tú: "Tú escribías notas durante las clases.",
+      'él/ella': "Él escribía a mano antes de usar computadora.",
+      nosotros: "Nosotros escribíamos cartas cuando no había email.",
+      vosotros: "Vosotros escribíais canciones juntos.",
+      'ellos/ellas': "Ellos escribían en sus blogs cada semana."
+    },
+    futuro: {
+      yo: "Yo escribiré mi tesis el próximo semestre.",
+      tú: "¿Tú escribirás la introducción del documento?",
+      'él/ella': "Ella escribirá un artículo sobre el tema.",
+      nosotros: "Nosotros escribiremos las conclusiones mañana.",
+      vosotros: "Vosotros escribiréis la historia completa.",
+      'ellos/ellas': "Ellos escribirán sus memorias algún día."
+    }
+  },
+  aprender: {
+    presente: {
+      yo: "Yo aprendo algo nuevo cada día en mi trabajo.",
+      tú: "¿Tú aprendes idiomas con aplicaciones?",
+      'él/ella': "Ella aprende a tocar la guitarra los domingos.",
+      nosotros: "Nosotros aprendemos de nuestros errores.",
+      vosotros: "Vosotros aprendéis muy rápido las nuevas tecnologías.",
+      'ellos/ellas': "Ellos aprenden sobre inversiones financieras."
+    },
+    pretérito: {
+      yo: "Yo aprendí a cocinar viendo videos en YouTube.",
+      tú: "¿Tú aprendiste a nadar cuando eras niño?",
+      'él/ella': "Él aprendió español en seis meses viviendo en México.",
+      nosotros: "Nosotros aprendimos mucho de esa experiencia.",
+      vosotros: "Vosotros aprendisteis a programar en el curso.",
+      'ellos/ellas': "Ellos aprendieron la lección después del error."
+    },
+    imperfecto: {
+      yo: "Yo aprendía matemáticas con mi abuelo.",
+      tú: "Tú aprendías rápido cuando prestabas atención.",
+      'él/ella': "Ella aprendía piano dos veces por semana.",
+      nosotros: "Nosotros aprendíamos francés en la escuela.",
+      vosotros: "Vosotros aprendíais de los mejores profesores.",
+      'ellos/ellas': "Ellos aprendían habilidades nuevas constantemente."
+    },
+    futuro: {
+      yo: "Yo aprenderé a bailar tango en Buenos Aires.",
+      tú: "¿Tú aprenderás a usar ese software nuevo?",
+      'él/ella': "Él aprenderá italiano antes del viaje.",
+      nosotros: "Nosotros aprenderemos las nuevas políticas mañana.",
+      vosotros: "Vosotros aprenderéis mucho en ese curso.",
+      'ellos/ellas': "Ellos aprenderán de sus experiencias."
+    }
+  },
+  abrir: {
+    presente: {
+      yo: "Yo abro la tienda a las 9 de la mañana.",
+      tú: "¿Tú abres las ventanas cuando hace calor?",
+      'él/ella': "Ella abre su correo electrónico cada hora.",
+      nosotros: "Nosotros abrimos regalos en Navidad.",
+      vosotros: "Vosotros abrís la puerta a los invitados.",
+      'ellos/ellas': "Ellos abren una cuenta bancaria nueva."
+    },
+    pretérito: {
+      yo: "Yo abrí la puerta cuando tocaron el timbre.",
+      tú: "¿Tú abriste el paquete que llegó ayer?",
+      'él/ella': "Él abrió un restaurante en el centro el año pasado.",
+      nosotros: "Nosotros abrimos las ventanas después de cocinar.",
+      vosotros: "Vosotros abristeis la caja con cuidado.",
+      'ellos/ellas': "Ellos abrieron una oficina en Nueva York."
+    },
+    imperfecto: {
+      yo: "Yo abría el negocio temprano cuando era el gerente.",
+      tú: "Tú abrías la puerta a todos los vecinos.",
+      'él/ella': "Ella abría su corazón a las personas.",
+      nosotros: "Nosotros abríamos las ventanas para ventilar.",
+      vosotros: "Vosotros abríais el garaje cada mañana.",
+      'ellos/ellas': "Ellos abrían nuevas sucursales cada año."
+    },
+    futuro: {
+      yo: "Yo abriré mi propia empresa el próximo año.",
+      tú: "¿Tú abrirás la tienda durante las vacaciones?",
+      'él/ella': "Él abrirá la presentación con una anécdota.",
+      nosotros: "Nosotros abriremos las inscripciones mañana.",
+      vosotros: "Vosotros abriréis la puerta principal temprano.",
+      'ellos/ellas': "Ellos abrirán el debate con preguntas difíciles."
+    }
+  },
+  salir: {
+    presente: {
+      yo: "Yo salgo de casa a las 7:30 cada mañana.",
+      tú: "¿Tú sales con tus amigos los viernes?",
+      'él/ella': "Él sale a correr todas las mañanas.",
+      nosotros: "Nosotros salimos a cenar una vez por semana.",
+      vosotros: "Vosotros salís de fiesta todos los sábados.",
+      'ellos/ellas': "Ellos salen de viaje cada verano."
+    },
+    pretérito: {
+      yo: "Yo salí del trabajo tarde porque había mucho que hacer.",
+      tú: "¿Tú saliste bien en el examen final?",
+      'él/ella': "Ella salió del hospital después de tres días.",
+      nosotros: "Nosotros salimos a celebrar después de ganar.",
+      vosotros: "Vosotros salisteis muy temprano de la reunión.",
+      'ellos/ellas': "Ellos salieron juntos por primera vez el viernes."
+    },
+    imperfecto: {
+      yo: "Yo salía a caminar cuando vivía cerca del parque.",
+      tú: "Tú salías con ese grupo cuando eras más joven.",
+      'él/ella': "Él salía de su casa a las 6 de la mañana.",
+      nosotros: "Nosotros salíamos juntos los fines de semana.",
+      vosotros: "Vosotros salíais a bailar cada viernes.",
+      'ellos/ellas': "Ellos salían de vacaciones cada verano."
+    },
+    futuro: {
+      yo: "Yo saldré temprano si termino todo el trabajo.",
+      tú: "¿Tú saldrás con nosotros esta noche?",
+      'él/ella': "Ella saldrá en la televisión la próxima semana.",
+      nosotros: "Nosotros saldremos de viaje en diciembre.",
+      vosotros: "Vosotros saldréis bien si estudiáis para el examen.",
+      'ellos/ellas': "Ellos saldrán del país por motivos de trabajo."
+    }
+  },
+  traer: {
+    presente: {
+      yo: "Yo traigo el almuerzo de casa todos los días.",
+      tú: "¿Tú traes tu computadora a la oficina?",
+      'él/ella': "Ella trae buenas noticias siempre.",
+      nosotros: "Nosotros traemos vino para la cena.",
+      vosotros: "Vosotros traéis la música para la fiesta.",
+      'ellos/ellas': "Ellos traen regalos cuando nos visitan."
+    },
+    pretérito: {
+      yo: "Yo traje pasteles para compartir con el equipo.",
+      tú: "¿Tú trajiste los documentos que te pedí?",
+      'él/ella': "Él trajo a su hermano a la reunión familiar.",
+      nosotros: "Nosotros trajimos todo lo necesario para el picnic.",
+      vosotros: "Vosotros trajisteis buenas ideas a la reunión.",
+      'ellos/ellas': "Ellos trajeron fotos de sus vacaciones."
+    },
+    imperfecto: {
+      yo: "Yo traía flores para mi esposa cada aniversario.",
+      tú: "Tú traías tus propias herramientas al taller.",
+      'él/ella': "Ella traía su perro al trabajo todos los días.",
+      nosotros: "Nosotros traíamos comida casera a la oficina.",
+      vosotros: "Vosotros traíais amigos a las fiestas.",
+      'ellos/ellas': "Ellos traían noticias del extranjero."
+    },
+    futuro: {
+      yo: "Yo traeré el postre para la cena de esta noche.",
+      tú: "¿Tú traerás a tu familia a la boda?",
+      'él/ella': "Él traerá los contratos firmados mañana.",
+      nosotros: "Nosotros traeremos más sillas si hace falta.",
+      vosotros: "Vosotros traeréis las bebidas para la fiesta.",
+      'ellos/ellas': "Ellos traerán expertos para la conferencia."
+    }
+  },
+  conocer: {
+    presente: {
+      yo: "Yo conozco un restaurante excelente cerca de aquí.",
+      tú: "¿Tú conoces a alguien que hable japonés?",
+      'él/ella': "Ella conoce todos los secretos de la ciudad.",
+      nosotros: "Nosotros conocemos bien esta zona.",
+      vosotros: "Vosotros conocéis a mi hermano, ¿verdad?",
+      'ellos/ellas': "Ellos conocen las mejores playas de la costa."
+    },
+    pretérito: {
+      yo: "Yo conocí a mi mejor amigo en la universidad.",
+      tú: "¿Tú conociste a su familia en la boda?",
+      'él/ella': "Él conoció a su esposa en un viaje a Italia.",
+      nosotros: "Nosotros conocimos la ciudad durante el tour.",
+      vosotros: "Vosotros conocisteis al nuevo director ayer.",
+      'ellos/ellas': "Ellos conocieron París en su luna de miel."
+    },
+    imperfecto: {
+      yo: "Yo conocía ese lugar cuando era niño.",
+      tú: "Tú conocías a todos los vecinos del barrio.",
+      'él/ella': "Ella conocía muy bien las reglas del juego.",
+      nosotros: "Nosotros conocíamos la historia de memoria.",
+      vosotros: "Vosotros conocíais el camino perfectamente.",
+      'ellos/ellas': "Ellos conocían los riesgos antes de empezar."
+    },
+    futuro: {
+      yo: "Yo conoceré muchos lugares nuevos en mi viaje.",
+      tú: "¿Tú conocerás a tus suegros este fin de semana?",
+      'él/ella': "Ella conocerá la verdad tarde o temprano.",
+      nosotros: "Nosotros conoceremos los resultados mañana.",
+      vosotros: "Vosotros conoceréis a personas interesantes allí.",
+      'ellos/ellas': "Ellos conocerán una cultura completamente diferente."
+    }
+  },
+  pensar: {
+    presente: {
+      yo: "Yo pienso que es una buena idea.",
+      tú: "¿Tú piensas viajar este verano?",
+      'él/ella': "Él piensa mucho antes de tomar decisiones.",
+      nosotros: "Nosotros pensamos en ti siempre.",
+      vosotros: "Vosotros pensáis demasiado en el pasado.",
+      'ellos/ellas': "Ellos piensan diferente sobre el tema."
+    },
+    pretérito: {
+      yo: "Yo pensé que no vendrías a la fiesta.",
+      tú: "¿Tú pensaste en las consecuencias?",
+      'él/ella': "Ella pensó en renunciar varias veces.",
+      nosotros: "Nosotros pensamos que era una broma.",
+      vosotros: "Vosotros pensasteis bien antes de decidir.",
+      'ellos/ellas': "Ellos pensaron que llegaríamos tarde."
+    },
+    imperfecto: {
+      yo: "Yo pensaba en ti cuando escuché esa canción.",
+      tú: "Tú pensabas que era fácil, pero no lo era.",
+      'él/ella': "Él pensaba mudarse al extranjero.",
+      nosotros: "Nosotros pensábamos que vendríais con nosotros.",
+      vosotros: "Vosotros pensabais en el futuro constantemente.",
+      'ellos/ellas': "Ellos pensaban que habíamos olvidado la reunión."
+    },
+    futuro: {
+      yo: "Yo pensaré en tu propuesta y te daré una respuesta.",
+      tú: "¿Tú pensarás en lo que te dije?",
+      'él/ella': "Ella pensará en una solución creativa.",
+      nosotros: "Nosotros pensaremos en todas las opciones.",
+      vosotros: "Vosotros pensaréis diferente cuando tengáis más información.",
+      'ellos/ellas': "Ellos pensarán en cambiar de estrategia."
     }
   }
 }; 

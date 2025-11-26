@@ -35,6 +35,48 @@ export const verbs = {
       pretérito: { yo: 'pasé', tú: 'pasaste', 'él/ella': 'pasó', nosotros: 'pasamos', vosotros: 'pasasteis', 'ellos/ellas': 'pasaron' },
       imperfecto: { yo: 'pasaba', tú: 'pasabas', 'él/ella': 'pasaba', nosotros: 'pasábamos', vosotros: 'pasabais', 'ellos/ellas': 'pasaban' },
       futuro: { yo: 'pasaré', tú: 'pasarás', 'él/ella': 'pasará', nosotros: 'pasaremos', vosotros: 'pasaréis', 'ellos/ellas': 'pasarán' }
+    },
+    trabajar: {
+      type: '-ar',
+      presente: { yo: 'trabajo', tú: 'trabajas', 'él/ella': 'trabaja', nosotros: 'trabajamos', vosotros: 'trabajáis', 'ellos/ellas': 'trabajan' },
+      pretérito: { yo: 'trabajé', tú: 'trabajaste', 'él/ella': 'trabajó', nosotros: 'trabajamos', vosotros: 'trabajasteis', 'ellos/ellas': 'trabajaron' },
+      imperfecto: { yo: 'trabajaba', tú: 'trabajabas', 'él/ella': 'trabajaba', nosotros: 'trabajábamos', vosotros: 'trabajabais', 'ellos/ellas': 'trabajaban' },
+      futuro: { yo: 'trabajaré', tú: 'trabajarás', 'él/ella': 'trabajará', nosotros: 'trabajaremos', vosotros: 'trabajaréis', 'ellos/ellas': 'trabajarán' }
+    },
+    estudiar: {
+      type: '-ar',
+      presente: { yo: 'estudio', tú: 'estudias', 'él/ella': 'estudia', nosotros: 'estudiamos', vosotros: 'estudiáis', 'ellos/ellas': 'estudian' },
+      pretérito: { yo: 'estudié', tú: 'estudiaste', 'él/ella': 'estudió', nosotros: 'estudiamos', vosotros: 'estudiasteis', 'ellos/ellas': 'estudiaron' },
+      imperfecto: { yo: 'estudiaba', tú: 'estudiabas', 'él/ella': 'estudiaba', nosotros: 'estudiábamos', vosotros: 'estudiabais', 'ellos/ellas': 'estudiaban' },
+      futuro: { yo: 'estudiaré', tú: 'estudiarás', 'él/ella': 'estudiará', nosotros: 'estudiaremos', vosotros: 'estudiaréis', 'ellos/ellas': 'estudiarán' }
+    },
+    comprar: {
+      type: '-ar',
+      presente: { yo: 'compro', tú: 'compras', 'él/ella': 'compra', nosotros: 'compramos', vosotros: 'compráis', 'ellos/ellas': 'compran' },
+      pretérito: { yo: 'compré', tú: 'compraste', 'él/ella': 'compró', nosotros: 'compramos', vosotros: 'comprasteis', 'ellos/ellas': 'compraron' },
+      imperfecto: { yo: 'compraba', tú: 'comprabas', 'él/ella': 'compraba', nosotros: 'comprábamos', vosotros: 'comprabais', 'ellos/ellas': 'compraban' },
+      futuro: { yo: 'compraré', tú: 'comprarás', 'él/ella': 'comprará', nosotros: 'compraremos', vosotros: 'compraréis', 'ellos/ellas': 'comprarán' }
+    },
+    escribir: {
+      type: '-ir',
+      presente: { yo: 'escribo', tú: 'escribes', 'él/ella': 'escribe', nosotros: 'escribimos', vosotros: 'escribís', 'ellos/ellas': 'escriben' },
+      pretérito: { yo: 'escribí', tú: 'escribiste', 'él/ella': 'escribió', nosotros: 'escribimos', vosotros: 'escribisteis', 'ellos/ellas': 'escribieron' },
+      imperfecto: { yo: 'escribía', tú: 'escribías', 'él/ella': 'escribía', nosotros: 'escribíamos', vosotros: 'escribíais', 'ellos/ellas': 'escribían' },
+      futuro: { yo: 'escribiré', tú: 'escribirás', 'él/ella': 'escribirá', nosotros: 'escribiremos', vosotros: 'escribiréis', 'ellos/ellas': 'escribirán' }
+    },
+    aprender: {
+      type: '-er',
+      presente: { yo: 'aprendo', tú: 'aprendes', 'él/ella': 'aprende', nosotros: 'aprendemos', vosotros: 'aprendéis', 'ellos/ellas': 'aprenden' },
+      pretérito: { yo: 'aprendí', tú: 'aprendiste', 'él/ella': 'aprendió', nosotros: 'aprendimos', vosotros: 'aprendisteis', 'ellos/ellas': 'aprendieron' },
+      imperfecto: { yo: 'aprendía', tú: 'aprendías', 'él/ella': 'aprendía', nosotros: 'aprendíamos', vosotros: 'aprendíais', 'ellos/ellas': 'aprendían' },
+      futuro: { yo: 'aprenderé', tú: 'aprenderás', 'él/ella': 'aprenderá', nosotros: 'aprenderemos', vosotros: 'aprenderéis', 'ellos/ellas': 'aprenderán' }
+    },
+    abrir: {
+      type: '-ir',
+      presente: { yo: 'abro', tú: 'abres', 'él/ella': 'abre', nosotros: 'abrimos', vosotros: 'abrís', 'ellos/ellas': 'abren' },
+      pretérito: { yo: 'abrí', tú: 'abriste', 'él/ella': 'abrió', nosotros: 'abrimos', vosotros: 'abristeis', 'ellos/ellas': 'abrieron' },
+      imperfecto: { yo: 'abría', tú: 'abrías', 'él/ella': 'abría', nosotros: 'abríamos', vosotros: 'abríais', 'ellos/ellas': 'abrían' },
+      futuro: { yo: 'abriré', tú: 'abrirás', 'él/ella': 'abrirá', nosotros: 'abriremos', vosotros: 'abriréis', 'ellos/ellas': 'abrirán' }
     }
   },
   irregular: {
@@ -128,6 +170,34 @@ export const verbs = {
       pretérito: { yo: 'vine', tú: 'viniste', 'él/ella': 'vino', nosotros: 'vinimos', vosotros: 'vinisteis', 'ellos/ellas': 'vinieron' },
       imperfecto: { yo: 'venía', tú: 'venías', 'él/ella': 'venía', nosotros: 'veníamos', vosotros: 'veníais', 'ellos/ellas': 'venían' },
       futuro: { yo: 'vendré', tú: 'vendrás', 'él/ella': 'vendrá', nosotros: 'vendremos', vosotros: 'vendréis', 'ellos/ellas': 'vendrán' }
+    },
+    salir: {
+      type: 'irregular',
+      presente: { yo: 'salgo', tú: 'sales', 'él/ella': 'sale', nosotros: 'salimos', vosotros: 'salís', 'ellos/ellas': 'salen' },
+      pretérito: { yo: 'salí', tú: 'saliste', 'él/ella': 'salió', nosotros: 'salimos', vosotros: 'salisteis', 'ellos/ellas': 'salieron' },
+      imperfecto: { yo: 'salía', tú: 'salías', 'él/ella': 'salía', nosotros: 'salíamos', vosotros: 'salíais', 'ellos/ellas': 'salían' },
+      futuro: { yo: 'saldré', tú: 'saldrás', 'él/ella': 'saldrá', nosotros: 'saldremos', vosotros: 'saldréis', 'ellos/ellas': 'saldrán' }
+    },
+    traer: {
+      type: 'irregular',
+      presente: { yo: 'traigo', tú: 'traes', 'él/ella': 'trae', nosotros: 'traemos', vosotros: 'traéis', 'ellos/ellas': 'traen' },
+      pretérito: { yo: 'traje', tú: 'trajiste', 'él/ella': 'trajo', nosotros: 'trajimos', vosotros: 'trajisteis', 'ellos/ellas': 'trajeron' },
+      imperfecto: { yo: 'traía', tú: 'traías', 'él/ella': 'traía', nosotros: 'traíamos', vosotros: 'traíais', 'ellos/ellas': 'traían' },
+      futuro: { yo: 'traeré', tú: 'traerás', 'él/ella': 'traerá', nosotros: 'traeremos', vosotros: 'traeréis', 'ellos/ellas': 'traerán' }
+    },
+    conocer: {
+      type: 'irregular',
+      presente: { yo: 'conozco', tú: 'conoces', 'él/ella': 'conoce', nosotros: 'conocemos', vosotros: 'conocéis', 'ellos/ellas': 'conocen' },
+      pretérito: { yo: 'conocí', tú: 'conociste', 'él/ella': 'conoció', nosotros: 'conocimos', vosotros: 'conocisteis', 'ellos/ellas': 'conocieron' },
+      imperfecto: { yo: 'conocía', tú: 'conocías', 'él/ella': 'conocía', nosotros: 'conocíamos', vosotros: 'conocíais', 'ellos/ellas': 'conocían' },
+      futuro: { yo: 'conoceré', tú: 'conocerás', 'él/ella': 'conocerá', nosotros: 'conoceremos', vosotros: 'conoceréis', 'ellos/ellas': 'conocerán' }
+    },
+    pensar: {
+      type: 'irregular',
+      presente: { yo: 'pienso', tú: 'piensas', 'él/ella': 'piensa', nosotros: 'pensamos', vosotros: 'pensáis', 'ellos/ellas': 'piensan' },
+      pretérito: { yo: 'pensé', tú: 'pensaste', 'él/ella': 'pensó', nosotros: 'pensamos', vosotros: 'pensasteis', 'ellos/ellas': 'pensaron' },
+      imperfecto: { yo: 'pensaba', tú: 'pensabas', 'él/ella': 'pensaba', nosotros: 'pensábamos', vosotros: 'pensabais', 'ellos/ellas': 'pensaban' },
+      futuro: { yo: 'pensaré', tú: 'pensarás', 'él/ella': 'pensará', nosotros: 'pensaremos', vosotros: 'pensaréis', 'ellos/ellas': 'pensarán' }
     }
   }
 };
